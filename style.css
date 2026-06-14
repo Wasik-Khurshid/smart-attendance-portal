@@ -1,0 +1,171 @@
+:root {
+    --primary: #002147; /* BGSBU Navy Blue */
+    --accent: #d62828;  /* Red for alerts */
+    --gold: #fca311;    /* Accent Gold */
+    --white: #ffffff;
+    --glass: rgba(255, 255, 255, 0.95);
+    --shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+/* Base Settings with Background Image */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    /* Background with a Navy Blue Overlay so text pops */
+    background: linear-gradient(rgba(0, 33, 71, 0.85), rgba(0, 33, 71, 0.9)), 
+                url('images/bg.jpg') no-repeat center center fixed;
+    background-size: cover;
+    color: #333;
+    min-height: 100vh;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+    100% { transform: scale(1); }
+}
+
+/* Header styling */
+header {
+    background: var(--white);
+    color: var(--primary);
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+header h1 { margin: 0; font-size: 1.5rem; display: flex; align-items: center; gap: 10px; }
+header img { height: 40px; } /* Logo size */
+
+header a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: bold;
+    border: 2px solid var(--primary);
+    padding: 8px 20px;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+}
+
+header a:hover {
+    background: var(--primary);
+    color: var(--white);
+}
+
+/* Container & Cards */
+.container { max-width: 1100px; margin: 40px auto; padding: 0 20px; }
+
+.card {
+    background: var(--glass);
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    margin-bottom: 25px;
+    /* Animation Trigger */
+    animation: fadeInUp 0.8s ease-out;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px); /* Lift effect */
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+/* Forms */
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 20px 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-size: 1rem;
+}
+
+button {
+    background: var(--primary);
+    color: var(--white);
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1rem;
+    width: 100%;
+    transition: background 0.3s;
+}
+
+button:hover { background: #003366; }
+
+/* Grid Layouts */
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; }
+.grid-3-admin { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
+
+/* Landing Page Specifics */
+.hero-section {
+    text-align: center;
+    color: var(--white);
+    margin-top: 60px;
+    animation: fadeInUp 1s ease-out;
+}
+
+.hero-logo {
+    width: 120px;
+    margin-bottom: 20px;
+    animation: pulse 3s infinite ease-in-out;
+}
+
+.landing-grid {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+}
+
+.role-btn {
+    background: var(--glass);
+    color: var(--primary);
+    padding: 40px;
+    width: 200px;
+    text-decoration: none;
+    border-radius: 15px;
+    font-weight: bold;
+    font-size: 1.2rem;
+    box-shadow: var(--shadow);
+    transition: all 0.3s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.role-btn:hover {
+    background: var(--primary);
+    color: var(--white);
+    transform: scale(1.05); /* Zoom effect */
+}
+
+/* Tables */
+table { width: 100%; border-collapse: collapse; background: white; border-radius: 8px; overflow: hidden; }
+th { background: var(--primary); color: white; padding: 12px; text-align: left; }
+td { padding: 12px; border-bottom: 1px solid #ddd; }
+tr:hover { background-color: #f1f1f1; }
+
+/* Status Colors */
+.green-status { border-top: 6px solid #28a745; }
+.red-status { border-top: 6px solid #d62828; }
+.percentage { font-size: 3rem; font-weight: 800; display: block; margin: 15px 0; }
